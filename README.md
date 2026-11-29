@@ -25,9 +25,7 @@ Están marcados en el código para que sean fáciles de encontrar:
 1. **Identificación legal.** Las tres páginas legales tienen `[RAZÓN SOCIAL]`, `[NIT]`,
    `[DIRECCIÓN]` y `[TELÉFONO]` sin llenar, resaltados en dorado. Buscar `[` en los
    archivos legales. **No desplegar sin llenarlos.**
-2. **Medición.** En el `<head>` de `index.html` y de `thank-you.html` hay un bloque
-   comentado con `G-XXXXXXXXXX` y `AW-XXXXXXXXX`. Pegar los identificadores reales de
-   GA4 y Google Ads y descomentar.
+2. **Medición.** GA4 instalado el 29-nov-2026: propiedad «Plain Digital - plaindigital.co» (`G-MNF9X7HCXN`), cargada en el `<head>` de cada página y en `netlify/functions/blog.mjs`, junto a la etiqueta de Google Ads (`GTM-NHXJBLRM`). Los eventos `contacto_whatsapp`, `agendar_diagnostico` y `generate_lead` llegan a las dos. Falta marcarlos como eventos clave en GA4.
 3. **Logo.** El PNG actual tiene las letras recortadas contra el borde del lienzo y
    artefactos de compresión. Hace falta un SVG con margen, más una versión monocroma
    para usar a 28 px en la barra.
