@@ -21,10 +21,13 @@ const WA = 'https://wa.me/573226850142?text=CUENTO';
 export const config = { path: ['/blog', '/blog/', '/blog/*'] };
 
 const TRACKING = `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NHXJBLRM"></script>
+<!-- GA4 · propiedad «Plain Digital - plaindigital.co» (G-MNF9X7HCXN). Recibe page_view y los eventos de abajo. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MNF9X7HCXN"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-MNF9X7HCXN');
   // Conversiones por clic: WhatsApp y agenda de diagnóstico.
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
