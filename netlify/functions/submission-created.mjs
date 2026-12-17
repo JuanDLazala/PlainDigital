@@ -5,6 +5,9 @@
 
 const CRM_URL = process.env.CRM_URL || 'https://app.plaindigital.co';
 
+// Nombre de la etiqueta en el CRM; se cambia en Netlify sin tocar el código.
+const ETIQUETA_AFILIADOS = process.env.ETIQUETA_AFILIADOS || 'Origen: Afiliados';
+
 function normalizarTelefono(raw) {
   let d = String(raw || '').replace(/\D/g, '');
   if (d.length === 10 && d.startsWith('3')) d = '57' + d; // celular colombiano sin indicativo
@@ -38,7 +41,10 @@ function origenDelLead(d) {
 export default async (req) => {
   try {
     const { payload } = await req.json();
-    if (!payload || payload.form_name !== 'contacto') return new Response('ignorado');
+    if (!payload || !['contacto', 'afiliados'].includes(payload.form_name)) return new Response('ignorado');
+    // Beneficio para empresarios afiliados (afiliados.html): entra al mismo embudo con su propia etiqueta.
+    const esAfiliado = payload.form_name === 'afiliados';
+    const fuente = esAfiliado ? 'formulario plaindigital.co/afiliados' : 'formulario plaindigital.co';
 
     const datos = payload.data || {};
     const origen = origenDelLead(datos);
@@ -64,12 +70,12 @@ export default async (req) => {
         email: datos.email ? String(datos.email).slice(0, 160) : undefined,
         company: (datos.empresa || '').slice(0, 160) || undefined,
         // Entra al embudo: origen, campos y negocio en "Nuevo lead".
-        tags: ['origen-web', 'prospecto', ...(origen.etiqueta ? [origen.etiqueta] : [])],
+        tags: ['origen-web', 'prospecto', ...(esAfiliado ? [ETIQUETA_AFILIADOS] : []), ...(origen.etiqueta ? [origen.etiqueta] : [])],
         origen: origen.clave,
         custom_fields: {
           'Empresa': datos.empresa || '',
           'Inversión mensual en pauta': datos.inversion_mensual || '',
-          'Origen': 'Formulario plaindigital.co',
+          'Origen': esAfiliado ? 'Formulario de afiliados' : 'Formulario plaindigital.co',
           'Canal': origen.canal,
           'Campaña': datos.utm_campaign || '',
           'Palabra clave': datos.utm_term || '',
@@ -80,7 +86,7 @@ export default async (req) => {
           ? {
               whatsapp_permiso: {
                 estado: 'si',
-                fuente: 'formulario plaindigital.co',
+                fuente,
                 texto: 'Quiero recibir por WhatsApp contenidos, invitaciones y novedades de Plain Digital. Es opcional y me puedo dar de baja cuando quiera respondiendo BAJA.',
               },
             }
@@ -90,16 +96,23 @@ export default async (req) => {
           ? {
               email_permiso: {
                 estado: 'si',
-                fuente: 'formulario plaindigital.co',
+                fuente,
                 texto: 'Quiero recibir por correo contenidos, invitaciones y novedades de Plain Digital. Es opcional y me puedo dar de baja cuando quiera desde el enlace que trae cada correo.',
               },
             }
           : {}),
         deal: {
-          title: `Web · ${(datos.empresa || datos.nombre || 'Prospecto').slice(0, 80)}`,
+          title: `${esAfiliado ? 'Afiliado' : 'Web'} · ${(datos.empresa || datos.nombre || 'Prospecto').slice(0, 80)}`,
           notes: [
             `Qué vende: ${datos.que_vende || '—'}`,
-            `Inversión mensual en adquisición: ${datos.inversion_mensual || '—'}`,
+            ...(esAfiliado
+              ? [
+                  `Municipio: ${datos.municipio || '—'}`,
+                  `Quiere resolver: ${datos.reto || '—'}`,
+                  `Declara estar afiliado a la cámara de comercio: ${datos.confirma_afiliacion === 'Si' ? 'sí' : 'no consta'}`,
+                  'Beneficio: diagnóstico gratis + 50% del primer mes (verificar afiliación antes de firmar)',
+                ]
+              : [`Inversión mensual en adquisición: ${datos.inversion_mensual || '—'}`]),
             `Autorizó tratamiento de datos y contacto por WhatsApp para responder esta solicitud: ${datos.autorizacion_datos === 'Si' ? 'sí' : 'no consta'} (formulario web, ${new Date().toISOString().slice(0, 10)})`,
             `Autorizó difusiones por WhatsApp: ${datos.autorizacion_difusiones === 'Si' ? 'sí' : 'no'}`,
             `Autorizó correos: ${datos.autorizacion_correos === 'Si' && datos.email ? 'sí' : 'no'}`,
