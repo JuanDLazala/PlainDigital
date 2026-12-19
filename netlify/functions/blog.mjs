@@ -124,7 +124,7 @@ function pagina({ titulo, descripcion, canonical, cuerpo, jsonld, ogImg, noindex
 ${TRACKING}
 <title>${esc(titulo)}</title><meta name="description" content="${esc(descripcion)}">
 <link rel="canonical" href="${canonical}">${noindex ? '<meta name="robots" content="noindex">' : ''}<meta property="og:type" content="article"><meta property="og:title" content="${esc(titulo)}">
-<meta property="og:description" content="${esc(descripcion)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${ogImg || SITIO + '/og-image.jpg'}">
+<meta property="og:description" content="${esc(descripcion)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${ogImg || SITIO + '/og-marketing-sin-cuentos.jpg'}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -201,7 +201,7 @@ export default async (req) => {
     return new Response(pagina({
       titulo: a.meta_title || `${titulo} | Plain Digital`, descripcion: a.meta_description || a.gancho || '', canonical: url, cuerpo, ogImg: a.asset_url,
       jsonld: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: titulo, description: a.meta_description || '', datePublished: a.fecha_programada,
-        dateModified: (a.updated_at || a.fecha_programada).slice(0, 10), mainEntityOfPage: url, image: a.asset_url || `${SITIO}/og-image.jpg`,
+        dateModified: (a.updated_at || a.fecha_programada).slice(0, 10), mainEntityOfPage: url, image: a.asset_url || `${SITIO}/og-marketing-sin-cuentos.jpg`,
         author: { '@type': 'Person', name: AUTOR, jobTitle: AUTOR_ROL }, publisher: { '@type': 'Organization', name: 'Plain Digital', logo: { '@type': 'ImageObject', url: `${SITIO}/favicon-512.png` } }, keywords: a.palabra_clave_seo || undefined },
     }), { headers: HTML });
   } catch (e) {

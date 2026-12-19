@@ -23,6 +23,8 @@
     } else if (/calendar\.google\.com\/calendar\/appointments|calendar\.app\.google/i.test(h)) {
       gtag('event', 'agendar_diagnostico', { link_url: h });
       if (window.fbq) fbq('track', 'Schedule', { content_name: 'diagnostico' });
+    } else if (/app\.plaindigital\.co\/demo/i.test(h)) {
+      gtag('event', 'ver_demo_crm', { link_url: h });
     }
   }, true);
 </script>
@@ -37,7 +39,7 @@ fbq('init', '1094511603402213');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1094511603402213&ev=PageView&noscript=1"></noscript>
-<title>Plain Digital | Agencia de marketing digital en Bogotá · Más clientes, sin vueltas</title>
+<title>Plain Digital | Agencia de marketing digital en Bogotá · Marketing sin cuentos</title>
 <meta name="description" content="Agencia de marketing digital en Bogotá. Construimos sistemas para que entren clientes todos los días: Google Ads, Meta Ads, landing pages, WhatsApp automatizado y reportes claros.">
 <link rel="canonical" href="https://plaindigital.co/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -47,16 +49,16 @@ fbq('track', 'PageView');
 <meta property="og:site_name" content="Plain Digital">
 <meta property="og:locale" content="es_CO">
 <meta property="og:url" content="https://plaindigital.co/">
-<meta property="og:title" content="Plain Digital — Sin vueltas.">
+<meta property="og:title" content="Plain Digital — Marketing sin cuentos.">
 <meta property="og:description" content="Sistemas para que entren clientes todos los días: pauta en Google y Meta, landing pages, WhatsApp automatizado y reportes claros. Bogotá, Colombia.">
-<meta property="og:image" content="https://plaindigital.co/og-image.jpg">
+<meta property="og:image" content="https://plaindigital.co/og-marketing-sin-cuentos.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Plain Digital — Sin vueltas.">
+<meta property="og:image:alt" content="Plain Digital — Marketing sin cuentos.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Plain Digital — Sin vueltas.">
+<meta name="twitter:title" content="Plain Digital — Marketing sin cuentos.">
 <meta name="twitter:description" content="Sistemas para que entren clientes todos los días: pauta en Google y Meta, landing pages, WhatsApp automatizado y reportes claros. Bogotá, Colombia.">
-<meta name="twitter:image" content="https://plaindigital.co/og-image.jpg">
+<meta name="twitter:image" content="https://plaindigital.co/og-marketing-sin-cuentos.jpg">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -66,7 +68,7 @@ fbq('track', 'PageView');
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Plain Digital","url":"https://plaindigital.co/","image":"https://plaindigital.co/og-image.jpg","email":"hablemos@plaindigital.co","telephone":"+573226850142","description":"Sistemas de adquisición de clientes: tráfico, conversión, automatización y medición.","areaServed":{"@type":"Country","name":"Colombia"},"address":{"@type":"PostalAddress","streetAddress":"Calle 45 No. 25 - 04","addressLocality":"Bogotá","addressRegion":"Bogotá D.C.","addressCountry":"CO"},"knowsLanguage":"es"}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Plain Digital","url":"https://plaindigital.co/","image":"https://plaindigital.co/og-marketing-sin-cuentos.jpg","email":"hablemos@plaindigital.co","telephone":"+573226850142","description":"Sistemas de adquisición de clientes: tráfico, conversión, automatización y medición.","areaServed":{"@type":"Country","name":"Colombia"},"address":{"@type":"PostalAddress","streetAddress":"Calle 45 No. 25 - 04","addressLocality":"Bogotá","addressRegion":"Bogotá D.C.","addressCountry":"CO"},"knowsLanguage":"es"}
 </script>
 
 
@@ -166,10 +168,13 @@ section[id]{ scroll-margin-top:88px; }
 
 /* ---------- HERO ---------- */
 .hero{ min-height:100svh; display:flex; flex-direction:column; justify-content:space-between; padding:120px 0 clamp(24px,4vh,44px); position:relative; }
+.hero > .container{ width:100%; }
 .hero-top{ display:flex; justify-content:space-between; align-items:baseline; gap:24px; flex-wrap:wrap; margin-bottom:clamp(48px,10vh,110px); }
 .hero-top .meta-right{ text-align:right; }
-.hero h1{ font-size:clamp(60px, 11.5vw, 168px); font-weight:900; letter-spacing:-0.03em; line-height:.9; max-width:9.5ch; margin-bottom:clamp(28px,4vh,48px); }
+.hero h1{ font-size:clamp(60px, 10.6vw, 158px); font-weight:900; letter-spacing:-0.03em; line-height:1; margin-bottom:clamp(28px,4vh,48px); }
 .hero-sub{ max-width:56ch; font-size:clamp(18px,2vw,21px); line-height:1.55; color:var(--muted); margin-bottom:clamp(36px,6vh,64px); }
+.hero h1 em{ font-style:normal; color:var(--red); white-space:nowrap; }
+.hero-claim{ font-family:var(--font-display); font-weight:700; font-size:clamp(22px,2.6vw,34px); line-height:1.2; letter-spacing:-.015em; color:var(--fg); margin-bottom:16px; text-wrap:balance; }
 .hero-sub strong{ color:var(--fg); font-weight:500; }
 .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
 .hero-cifras{ border-top:1px solid var(--border); margin-top:clamp(56px,10vh,120px); padding:clamp(18px,3vh,28px) 0; display:flex; gap:clamp(16px,4vw,56px); flex-wrap:wrap; }
@@ -400,11 +405,18 @@ body.case-open{ overflow:hidden; }
 .footer-light-meta a{ color:oklch(22% 0 0); }
 .footer-light-meta span{ color:oklch(42% 0 0); }
 
+/* ---------- SIN CUENTOS (video) ---------- */
+.cuentos-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,380px); gap:clamp(40px,7vw,120px); align-items:center; }
+.cuentos-video{ display:block; width:100%; height:auto; max-width:380px; aspect-ratio:9/16; background:var(--black); border:1px solid var(--border); }
+.cuentos-lista{ list-style:none; margin-top:clamp(28px,4vh,44px); max-width:46ch; border-top:1px solid var(--border); }
+.cuentos-lista li{ padding:16px 0; border-bottom:1px solid var(--border); color:var(--fg); }
+.system-demo{ margin-top:clamp(36px,6vh,60px); display:flex; align-items:center; gap:16px 28px; flex-wrap:wrap; }
+
 /* ---------- MOBILE ---------- */
 @media (max-width: 900px){
   .nav-links a.hide-m{ display:none; }
   .hero{ padding-top:96px; }
-  .report-grid, .contact-grid, .case-grid{ grid-template-columns:minmax(0,1fr); }
+  .report-grid, .contact-grid, .case-grid, .cuentos-grid{ grid-template-columns:minmax(0,1fr); }
   .case-overlay .case-grid{ gap:clamp(28px,5vh,48px); }
   .co-inner{ max-width:100%; }
 }
@@ -449,7 +461,7 @@ body.case-open{ overflow:hidden; }
   .nav-links{ gap:14px; }
   .hero-top{ flex-direction:column; align-items:flex-start; gap:8px; }
   .hero-top .meta-right{ text-align:left; }
-  .hero h1{ font-size:clamp(52px,15vw,76px); }
+  .hero h1{ font-size:clamp(40px,13.4vw,72px); }
   .hero-sub{ font-size:17px; }
   .btn{ width:100%; }
   .hero-actions .btn{ width:100%; }
@@ -502,7 +514,8 @@ body.case-open{ overflow:hidden; }
       <span class="meta meta-right">Estudio privado · Referencias en reunión</span>
     </div>
     <div class="container">
-      <h1 data-od-id="hero-headline">Sin<br>vueltas.</h1>
+      <h1 data-od-id="hero-headline">Marketing<br>sin <em>cuentos.</em></h1>
+      <p class="hero-claim" data-od-id="hero-claim">No contamos cuentos. Contamos clientes.</p>
       <p class="hero-sub" data-od-id="hero-sub">Otros entregan un plan y se van. Nosotros dejamos el sistema andando y nos quedamos a operarlo — con <strong>un número nuevo cada mes</strong>.</p>
       <div class="hero-actions" data-od-id="hero-actions">
         <a class="btn btn-solid" href="#trabajo" data-od-id="cta-ver-trabajo">Ver el trabajo</a>
@@ -699,10 +712,29 @@ body.case-open{ overflow:hidden; }
     <div class="co-inner" id="caseOverlayInner"></div>
   </div>
 
+  <!-- ================= SIN CUENTOS ================= -->
+  <section id="sin-cuentos" class="section" data-od-id="cuentos-section">
+    <div class="container cuentos-grid">
+      <div class="section-head">
+        <p class="kicker" data-od-id="cuentos-kicker">02 — Sin cuentos</p>
+        <h2 data-od-id="cuentos-heading">¿Qué es marketing sin cuentos?</h2>
+        <p class="lede">Te lo explicamos en 22 segundos, con la ayuda de unos personajes que sí saben de cuentos.</p>
+        <ul class="cuentos-lista">
+          <li>Anuncios que llevan a tu WhatsApp.</li>
+          <li>Seguimiento para que nadie se pierda.</li>
+          <li>Informes que dicen cuánta plata entró.</li>
+        </ul>
+      </div>
+      <video class="cuentos-video" controls playsinline preload="none" width="720" height="1280" poster="/img/que-es-marketing-sin-cuentos.jpg" aria-label="Video: ¿Qué es marketing sin cuentos? 22 segundos, con música y subtítulos" data-od-id="cuentos-video">
+        <source src="/video/que-es-marketing-sin-cuentos.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
   <!-- ================= ASÍ REPORTAMOS ================= -->
   <section id="reporte" class="section report" data-od-id="report-section">
     <div class="container">
-      <p class="kicker" data-od-id="report-kicker">02 — Así reportamos</p>
+      <p class="kicker" data-od-id="report-kicker">03 — Así reportamos</p>
       <div class="report-grid">
         <div class="section-head">
           <h2 data-od-id="report-heading">Cada mes recibes un documento como este.</h2>
@@ -763,16 +795,20 @@ body.case-open{ overflow:hidden; }
   <!-- ================= EL SISTEMA ================= -->
   <section id="sistema" class="section" data-od-id="system-section">
     <div class="container">
-      <p class="kicker" data-od-id="system-kicker">03 — El sistema</p>
+      <p class="kicker" data-od-id="system-kicker">04 — El sistema</p>
       <h2 class="system-head" data-od-id="system-heading">Tráfico → Lead → Seguimiento → Cierre → Optimización</h2>
       <p class="system-sub" data-od-id="system-sub">Si una sola de esas cinco está rota, todo lo demás es gasto.</p>
+      <div class="system-demo">
+        <a class="btn btn-ghost" href="https://app.plaindigital.co/demo" data-od-id="cta-demo">Mira el CRM por dentro</a>
+        <span class="meta">Demo con datos ficticios · sin crear cuenta</span>
+      </div>
     </div>
   </section>
 
   <!-- ================= PLAIN BOOST ================= -->
   <section id="boost" class="section" data-od-id="boost-section">
     <div class="container">
-      <p class="kicker" data-od-id="boost-kicker">04 — Plain Boost</p>
+      <p class="kicker" data-od-id="boost-kicker">05 — Plain Boost</p>
       <div class="section-head">
         <h2 data-od-id="boost-heading">Cuatro programas, descritos por resultado.</h2>
       </div>
@@ -815,7 +851,7 @@ body.case-open{ overflow:hidden; }
   <!-- ================= CONTACTO ================= -->
   <section id="contacto" class="section" data-od-id="contact-section">
     <div class="container">
-      <p class="kicker" data-od-id="contact-kicker">05 — Contacto</p>
+      <p class="kicker" data-od-id="contact-kicker">06 — Contacto</p>
       <div class="contact-grid">
         <div class="section-head">
           <h2 data-od-id="contact-heading">Te decimos dónde estás perdiendo plata.</h2>
