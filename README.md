@@ -14,7 +14,7 @@ Se despliega en Netlify desde la rama `main` de este repo.
 | `terminos-y-condiciones.html` | Condiciones de uso del sitio |
 | `netlify.toml` | Publish dir, cabeceras de seguridad, caché y redirecciones |
 | `robots.txt` / `sitemap.xml` | Indexación |
-| `og-image.jpg` | Tarjeta al compartir el enlace (1200 × 630) |
+| `og-marketing-sin-cuentos.jpg` | Tarjeta al compartir el enlace (1200 × 630) |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Iconos |
 | `mp1hbo6g-Logo-Final.png` | Logo. **Pendiente reemplazar por SVG** — ver más abajo |
 
